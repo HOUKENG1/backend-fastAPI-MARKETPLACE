@@ -1,0 +1,46 @@
+@baseUrl = http://127.0.0.1:8000
+
+### 1. Lister tous les terroirs (récupère un terroir_id)
+GET {{baseUrl}}/terroirs
+
+### 1b. Filtrer les terroirs
+GET {{baseUrl}}/terroirs?q=café
+
+### 2. Rechercher tous les produits (récupère un produit_id)
+GET {{baseUrl}}/produits
+
+### 2b. Recherche multicritère
+GET {{baseUrl}}/produits?filiere=ARTISANAL&prix_max=20000
+
+### 3. Attribuer un label à un produit (remplace PRODUIT_ID)
+POST {{baseUrl}}/produits/ad586fc1-513a-4f4d-86d9-aeccc3e5e5f8/labels
+Content-Type: application/json
+
+{
+  "label_id": 2,
+  "justificatif_url": "https://exemple.cm/docs/attestation.pdf",
+  "commentaire_audit": "Demande initiale de certification artisanale."
+}
+
+### 4. Créer une commande groupée (remplace TERROIR_ID)
+POST {{baseUrl}}/commandes-groupees
+Content-Type: application/json
+
+{
+  "code_reference": "CG-EN-DLA-002",
+  "terroir_origine_id": "b5d3c5f7-6740-4959-8164-f7674ba65fe0",
+  "ville_destination": "Douala",
+  "poids_cible_kg": 80.0,
+  "cout_transport_total_estime": 30000.0,
+  "date_cloture": "2026-12-30T18:00:00Z"
+}
+
+### 5. Ajouter une participation (remplace COMMANDE_ID, ACHETEUR_ID, PRODUIT_ID)
+POST {{baseUrl}}/commandes-groupees/ea3067d5-f072-4bc1-8590-00899f74fcfa/items
+Content-Type: application/json
+
+{
+  "acheteur_id": "9cc88cc3-9846-4589-bd36-e59b13ba58e6",
+  "produit_id": "ad586fc1-513a-4f4d-86d9-aeccc3e5e5f8",
+  "quantite": 5
+}
